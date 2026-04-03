@@ -1,0 +1,2 @@
+.list{outline:1px solid #000;flex-wrap:wrap;justify-content:center;gap:100px;margin:0;padding:0;list-style:none;display:flex}li{text-align:center;background-color:#303030;border-radius:20px;width:300px;height:400px;list-style:none}li:hover{box-shadow:2px 2px 5px 5px gray}img{width:120px;height:auto}h2{color:#e4e3e3;font-size:30px}h3,p{color:#e4e3e3;font-size:15px}
+/*# sourceMappingURL=goit-tema6.bd0fd553.css.map */

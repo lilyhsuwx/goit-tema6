@@ -207,11 +207,11 @@
       });
     }
   }
-})({"GuaeH":[function(require,module,exports,__globalThis) {
+})({"7wZbQ":[function(require,module,exports,__globalThis) {
 var global = arguments[3];
 var HMR_HOST = null;
 var HMR_PORT = null;
-var HMR_SERVER_PORT = 59364;
+var HMR_SERVER_PORT = 1234;
 var HMR_SECURE = false;
 var HMR_ENV_HASH = "439701173a9199ea";
 var HMR_USE_SSE = false;
@@ -714,8 +714,105 @@ function hmrAccept(bundle /*: ParcelRequire */ , id /*: string */ ) {
 }
 
 },{}],"2R06K":[function(require,module,exports,__globalThis) {
-console.log('Hello world!');
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+var _createitems = require("./js/createitems");
+var _createitemsDefault = parcelHelpers.interopDefault(_createitems);
+var _artistJson = require("./artist.json");
+var _artistJsonDefault = parcelHelpers.interopDefault(_artistJson);
+const listRef = document.querySelector(".list");
+listRef.innerHTML = (0, _createitemsDefault.default)((0, _artistJsonDefault.default));
 
-},{}]},["GuaeH","2R06K"], "2R06K", "parcelRequiref1bd", {})
+},{"./js/createitems":"45M8X","./artist.json":"42Edi","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"45M8X":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "default", ()=>createItems);
+var _nanoid = require("nanoid");
+function createItems(array) {
+    const item = array.map(({ name, country, birthYear, deathYear, style, image })=>{
+        return `  <li id="${(0, _nanoid.nanoid)(3)}">
+                <img src="${image}">
+                <h2>${name}</h2>
+                <h3>${country}</h3>
+                <p>${birthYear}</p>
+                <p>${deathYear}</p>
+                <p>${style}</p>
+            </li>`;
+    }).join("");
+    return item;
+}
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","nanoid":"328Fw"}],"jnFvT":[function(require,module,exports,__globalThis) {
+exports.interopDefault = function(a) {
+    return a && a.__esModule ? a : {
+        default: a
+    };
+};
+exports.defineInteropFlag = function(a) {
+    Object.defineProperty(a, '__esModule', {
+        value: true
+    });
+};
+exports.exportAll = function(source, dest) {
+    Object.keys(source).forEach(function(key) {
+        if (key === 'default' || key === '__esModule' || Object.prototype.hasOwnProperty.call(dest, key)) return;
+        Object.defineProperty(dest, key, {
+            enumerable: true,
+            get: function() {
+                return source[key];
+            }
+        });
+    });
+    return dest;
+};
+exports.export = function(dest, destName, get) {
+    Object.defineProperty(dest, destName, {
+        enumerable: true,
+        get: get
+    });
+};
+
+},{}],"328Fw":[function(require,module,exports,__globalThis) {
+/* @ts-self-types="./index.d.ts" */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "urlAlphabet", ()=>(0, _indexJs.urlAlphabet));
+parcelHelpers.export(exports, "random", ()=>random);
+parcelHelpers.export(exports, "customRandom", ()=>customRandom);
+parcelHelpers.export(exports, "customAlphabet", ()=>customAlphabet);
+parcelHelpers.export(exports, "nanoid", ()=>nanoid);
+var _indexJs = require("./url-alphabet/index.js");
+let random = (bytes)=>crypto.getRandomValues(new Uint8Array(bytes));
+let customRandom = (alphabet, defaultSize, getRandom)=>{
+    let mask = (2 << Math.log2(alphabet.length - 1)) - 1;
+    let step = -~(1.6 * mask * defaultSize / alphabet.length);
+    return (size = defaultSize)=>{
+        let id = '';
+        while(true){
+            let bytes = getRandom(step);
+            let j = step | 0;
+            while(j--){
+                id += alphabet[bytes[j] & mask] || '';
+                if (id.length >= size) return id;
+            }
+        }
+    };
+};
+let customAlphabet = (alphabet, size = 21)=>customRandom(alphabet, size | 0, random);
+let nanoid = (size = 21)=>{
+    let id = '';
+    let bytes = crypto.getRandomValues(new Uint8Array(size |= 0));
+    while(size--)id += (0, _indexJs.urlAlphabet)[bytes[size] & 63];
+    return id;
+};
+
+},{"./url-alphabet/index.js":"29KoN","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"29KoN":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "urlAlphabet", ()=>urlAlphabet);
+let urlAlphabet = 'useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict';
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"42Edi":[function(require,module,exports,__globalThis) {
+module.exports = JSON.parse('[{"image":"https://i.pinimg.com/originals/0a/e3/60/0ae360816748f01b50797ee053c0b7b5.jpg","name":"Vincent van Gogh","country":"Netherlands","birthYear":1853,"deathYear":1890,"style":"Post-Impressionism","famousWorks":["Starry Night","Sunflowers","The Bedroom"]},{"image":"https://tse4.mm.bing.net/th/id/OIP.E5PHMHoS0DEvYl-gjm_i1QHaKK?rs=1&pid=ImgDetMain&o=7&rm=3","name":"Pablo Picasso","country":"Spain","birthYear":1881,"deathYear":1973,"style":"Cubism","famousWorks":["Guernica","Les Demoiselles d\'Avignon","The Weeping Woman"]},{"image":"https://tse1.mm.bing.net/th/id/OIP.DtC3ATqwhnlc_X8KeBv7aAHaJg?rs=1&pid=ImgDetMain&o=7&rm=3","name":"Leonardo da Vinci","country":"Italy","birthYear":1452,"deathYear":1519,"style":"Renaissance","famousWorks":["Mona Lisa","The Last Supper","Vitruvian Man"]},{"image":"https://tse2.mm.bing.net/th/id/OIP.LbTmaWSjPH8tg1VzbQHJ8wHaKA?rs=1&pid=ImgDetMain&o=7&rm=3","name":"Claude Monet","country":"France","birthYear":1840,"deathYear":1926,"style":"Impressionism","famousWorks":["Water Lilies","Impression, Sunrise","Woman with a Parasol"]},{"image":"https://tse1.mm.bing.net/th/id/OIP.hvkaRN4jmFNubkwlqDmZYgHaJO?rs=1&pid=ImgDetMain&o=7&rm=3","name":"Salvador Dal\xed","country":"Spain","birthYear":1904,"deathYear":1989,"style":"Surrealism","famousWorks":["The Persistence of Memory","Swans Reflecting Elephants","Metamorphosis of Narcissus"]},{"image":"https://tse2.mm.bing.net/th/id/OIP.hgGeMiOTU-Ip1zfzysQIVAHaJ3?rs=1&pid=ImgDetMain&o=7&rm=3","name":"Frida Kahlo","country":"Mexico","birthYear":1907,"deathYear":1954,"style":"Surrealism / Folk Art","famousWorks":["The Two Fridas","Self-Portrait with Thorn Necklace","The Broken Column"]},{"image":"https://cdn.britannica.com/46/75046-050-0973B0E8/Michelangelo.jpg","name":"Michelangelo","country":"Italy","birthYear":1475,"deathYear":1564,"style":"Renaissance","famousWorks":["The Creation of Adam","David","Pieta"]},{"image":"https://tse4.mm.bing.net/th/id/OIP.vKfizNnZS9g-CIXh09iwkQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3","name":"Rembrandt","country":"Netherlands","birthYear":1606,"deathYear":1669,"style":"Baroque","famousWorks":["The Night Watch","The Anatomy Lesson","Self-Portraits"]}]');
+
+},{}]},["7wZbQ","2R06K"], "2R06K", "parcelRequiref1bd", {})
 
 //# sourceMappingURL=goit-tema6.0f77c784.js.map
